@@ -116,7 +116,7 @@
         </div>
 
         <div class="p-4 border-t border-gray-800 text-xs text-gray-500 space-y-1">
-            <div>PocketWeb v<span id="sbVersion">3.1</span></div>
+            <div>PocketWeb v<span id="sbVersion">3.2</span></div>
             <div class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-blue-500"></span> PHP <span id="sbPhpVer">...</span></div>
             <div class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-green-500"></span> Node <span id="sbNodeVer">...</span></div>
             <div id="sbExtWarning" class="hidden text-yellow-500/90 pt-1 leading-snug"></div>
@@ -158,6 +158,9 @@
                         <a href="#" onclick="openNewSiteModal('laravel')" class="block px-4 py-2 text-sm text-brand-400 hover:bg-gray-700 hover:text-brand-300 font-medium transition-colors">Laravel</a>
                         <div class="h-px bg-gray-700 w-full"></div>
                         <a href="#" onclick="openNewSiteModal('wordpress')" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors">WordPress</a>
+                        <div class="h-px bg-gray-700 w-full"></div>
+                        <a href="#" onclick="openNewSiteModal('angular')" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors">Angular</a>
+                        <a href="#" onclick="openNewSiteModal('react')" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors">React</a>
                         <div class="h-px bg-gray-700 w-full"></div>
                         <a href="#" onclick="openNewSiteModal('html_css')" class="block px-4 py-2 text-sm text-gray-400 hover:bg-gray-700 hover:text-white transition-colors">HTML + CSS</a>
                         <a href="#" onclick="openNewSiteModal('html_tailwind')" class="block px-4 py-2 text-sm text-gray-400 hover:bg-gray-700 hover:text-white transition-colors">HTML + Tailwind</a>
@@ -511,7 +514,7 @@
                         <div class="min-w-0">
                             <div class="flex items-baseline gap-2">
                                 <span class="text-lg font-bold text-white tracking-tight">PocketWeb</span>
-                                <span class="text-sm text-gray-400">v<span id="aboutVersion">3.0</span> · Windows</span>
+                                <span class="text-sm text-gray-400">v<span id="aboutVersion">3.2</span> · Windows</span>
                             </div>
                             <p class="text-sm text-gray-400 mt-1">Hordozható webfejlesztő környezet tanulóknak, a Laravel Herd mintájára. Telepítés és rendszergazdai jogok nélkül fut.</p>
                             <p class="text-xs text-gray-500 mt-2">Licenc: GNU GPL v3 · <a href="https://github.com/zseliakiraly/PocketWeb" data-external class="text-brand-500 hover:underline">Forráskód a GitHubon</a></p>
@@ -736,7 +739,7 @@
             showToast('Vezérlőpult frissítve', 'success');
         }
 
-        const TYPE_LABELS = { html_css: 'HTML + CSS', html_tailwind: 'HTML + Tailwind', html_bootstrap: 'HTML + Bootstrap', wordpress: 'WordPress', laravel: 'Laravel' };
+        const TYPE_LABELS = { html_css: 'HTML + CSS', html_tailwind: 'HTML + Tailwind', html_bootstrap: 'HTML + Bootstrap', wordpress: 'WordPress', laravel: 'Laravel', angular: 'Angular', react: 'React' };
 
         /** Egy kártya adatainak módosítása helyben (újrarajzolás csak változáskor). */
         function updateSite(name, changes) {
@@ -1067,7 +1070,9 @@
                 'html_css': 'Alap HTML + CSS Projekt',
                 'html_tailwind': 'HTML + Tailwind Projekt',
                 'html_bootstrap': 'HTML + Bootstrap Projekt',
-                'wordpress': 'WordPress Telepítése (SQLite)'
+                'wordpress': 'WordPress Telepítése (SQLite)',
+                'angular': 'Új Angular Projekt',
+                'react': 'Új React Projekt (Vite)'
             };
             document.getElementById('modalTitle').textContent = titles[type] || 'Új Projekt';
 

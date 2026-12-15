@@ -148,7 +148,8 @@ if ($action === 'thumbnail') {
             }
         }
     }
-    $colors = ['laravel' => '#e68c3a', 'wordpress' => '#2563eb', 'html_tailwind' => '#06b6d4', 'html_bootstrap' => '#9333ea'];
+    $colors = ['laravel' => '#e68c3a', 'wordpress' => '#2563eb', 'html_tailwind' => '#06b6d4', 'html_bootstrap' => '#9333ea',
+        'angular' => '#dd0031', 'react' => '#61dafb'];
     $color = $colors[$dir ? Sites::type($dir) : ''] ?? '#545454';
     $first = function_exists('mb_substr') ? mb_strtoupper(mb_substr($name, 0, 1)) : strtoupper(substr($name, 0, 1));
     $letter = htmlspecialchars($first !== '' ? $first : '?', ENT_XML1);
@@ -477,10 +478,23 @@ if ($action === 'toggle_serve') {
             Jobs::send(['op' => 'remove', 'id' => $job['id']]);
         }
     }
+    $env = terminal_env();
     if ($type === 'laravel') {
         // a tasks\serve.php indítja a "php artisan serve"-t, és kiírja, hol van a hiba (szintaxis, Laravel napló)
         $cmd = [Platform::php(), pw_path(PW_SYS, 'tasks', 'serve.php'), $name, (string)$port];
         $display = 'php artisan serve --port=' . $port;
+    } elseif (Sites::isNode($type)) {
+        // a fejlesztői szerver (ng serve, vite) közvetlenül a mellékelt node.exe-vel, a projekt saját portján
+        $node = Platform::node();
+        if ($node === null) fail('A projekt szerveréhez a mellékelt Node.js kell: másold be a rendszer\\node mappába (lásd a DOWNLOAD.me fájlt).');
+        $angular = $type === 'angular';
+        $script = $angular ? pw_path($dir, 'node_modules', '@angular', 'cli', 'bin', 'ng.js') : pw_path($dir, 'node_modules', 'vite', 'bin', 'vite.js');
+        if (!is_file($script)) fail('Hiányoznak a projekt csomagjai (node_modules): nyiss parancssort a projekt mappájában, és futtasd: npm install');
+        $cmd = $angular
+            ? [$node, $script, 'serve', '--host', PW_HOST, '--port', (string)$port]
+            : [$node, $script, '--host', PW_HOST, '--port', (string)$port, '--strictPort'];
+        $display = ($angular ? 'ng serve' : 'vite') . ' --port ' . $port;
+        $env['NG_CLI_ANALYTICS'] = 'false';
     } else {
         $cmd = [Platform::php(), '-S', PW_HOST . ':' . $port];
         $display = 'php -S ' . PW_HOST . ':' . $port;
@@ -488,7 +502,7 @@ if ($action === 'toggle_serve') {
     $id = Jobs::create([
         'kind' => 'server', 'site' => $name, 'port' => $port,
         'title' => $name . ' · szerver :' . $port, 'display' => $display,
-        'cmd' => $cmd, 'cwd' => $dir, 'env' => terminal_env(),
+        'cmd' => $cmd, 'cwd' => $dir, 'env' => $env,
     ]);
     respond(['success' => true, 'state' => 'starting', 'job' => $id, 'port' => $port]);
 }
@@ -502,6 +516,25 @@ if ($action === 'create_project') {
     if (!isset(Sites::TYPES[$type])) fail('Ismeretlen projekttípus.');
     $path = pw_path(PW_PROJECTS, $name);
     if (file_exists($path)) fail('Már létezik ilyen nevű projekt: ' . $name);
+
+    // Angular és React: a telepítő (ng new, npm create vite) a mellékelt Node.js-szel, a háttérben fut
+    if (Sites::isNode($type)) {
+        require_supervisor();
+        if (Platform::node() === null || Platform::npmCli() === null) {
+            fail('Ehhez a projekthez a mellékelt Node.js kell: másold be a rendszer\\node mappába (lásd a DOWNLOAD.me fájlt).');
+        }
+        if (!@mkdir($path, 0777, true)) fail('Nem sikerült létrehozni a mappát: ' . $path);
+        $angular = $type === 'angular';
+        $id = Jobs::create([
+            'kind' => 'install', 'site' => $name, 'installType' => $type,
+            'title' => $name . ' · ' . Sites::TYPES[$type] . ' telepítés',
+            'display' => $angular ? 'ng new ' . $name : 'npm create vite@latest ' . $name . ' -- --template react',
+            'cmd' => [Platform::php(), pw_path(PW_SYS, 'tasks', 'new-js.php'), $type, $name],
+            'cwd' => $path,
+            'env' => terminal_env() + ['NG_CLI_ANALYTICS' => 'false'],
+        ]);
+        respond(['success' => true, 'job' => $id]);
+    }
 
     // Laravel és WordPress: a telepítő a háttérben fut, a kimenete a Terminál panelen látszik
     if ($type === 'laravel' || $type === 'wordpress') {

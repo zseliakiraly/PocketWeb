@@ -34,6 +34,14 @@ class Platform
         return is_file($node) ? $node : null;
     }
 
+    /** A mellékelt npm (rendszer\node\node_modules\npm\bin\npm-cli.js): node.exe-vel futtatva nem kell hozzá parancsfájl. */
+    public static function npmCli(): ?string
+    {
+        $node = self::node();
+        $cli = $node !== null ? pw_path(dirname($node), 'node_modules', 'npm', 'bin', 'npm-cli.js') : null;
+        return ($cli !== null && is_file($cli)) ? $cli : null;
+    }
+
     public static function home(): string
     {
         return (string)(getenv('USERPROFILE') ?: '');

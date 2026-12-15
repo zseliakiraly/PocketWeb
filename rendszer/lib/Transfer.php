@@ -25,7 +25,7 @@ final class Transfer
         'templates', 'cookies', 'documents and settings', 'desktop.ini', 'thumbs.db', 'ntuser.dat'];
     /** Ezekből ismerjük fel, hogy egy mappa projekt (a ZIP szerkezetének felismeréséhez). */
     const PROJECT_MARKERS = ['index.html', 'index.htm', 'index.php', 'artisan', 'wp-config.php', 'wp-load.php', 'composer.json',
-        'package.json', '.ms-type'];
+        'package.json', 'angular.json', '.ms-type'];
 
     // ------------------------------------------------------------------
     // Útvonalak
@@ -210,7 +210,7 @@ final class Transfer
     /**
      * Egy projekt exportálandó fájljai és üres mappái (a projekt mappájához viszonyítva, / elválasztóval).
      * Kimarad: a szimbolikus linkek (pl. a Laravel public\storage), a Laravel újragenerálható gyorsítótárai
-     * és naplói, kérésre a vendor és a node_modules (importáláskor a PocketWeb újratelepíti őket).
+     * és naplói, az Angular fordítási gyorsítótára (.angular), kérésre a vendor és a node_modules (importáláskor a PocketWeb újratelepíti őket).
      * @return array{files: array<int,array{0:string,1:string}>, dirs: string[], bytes: int, skipped: string[], links: string[], unreadable: string[]}
      */
     public static function collect(string $dir, string $type, bool $skipDeps): array
@@ -237,6 +237,7 @@ final class Transfer
         $count = 0;
         foreach ($entries as $entry) {
             if ($entry === '.' || $entry === '..' || ($rel === '' && isset($exclude[$entry]))) continue;
+            if ($rel === '' && $entry === '.angular') continue;   // az Angular fordítási gyorsítótára (újra létrejön)
             $path = $abs . DIRECTORY_SEPARATOR . $entry;
             $relPath = $rel === '' ? $entry : $rel . '/' . $entry;
             if (is_link($path)) {
@@ -398,6 +399,8 @@ final class Transfer
         }
         if (isset($names['artisan'])) return 'laravel';
         if (isset($names['wp-config.php']) || isset($names['wp-load.php'])) return 'wordpress';
+        if (isset($names['angular.json'])) return 'angular';
+        if (isset($names['package.json']) && strpos((string)$zip->getFromIndex($names['package.json'], 65536), '"react"') !== false) return 'react';
         if (isset($names['index.html']) || isset($names['index.htm'])) return 'html_css';
         return '';
     }
@@ -661,7 +664,9 @@ final class Transfer
             }
             if (in_array('public/storage', $links, true) && !file_exists(pw_path($dir, 'public', 'storage'))) $steps[] = 'storage-link';
         }
-        if (in_array('node_modules', $skipped, true) && is_file(pw_path($dir, 'package.json')) && !is_dir(pw_path($dir, 'node_modules'))) {
+        // Angular / React: a node_modules nélkül nem indul (függőségek nélkül exportálták, vagy a GitHubról származik)
+        if ((in_array('node_modules', $skipped, true) || Sites::isNode($type))
+            && is_file(pw_path($dir, 'package.json')) && !is_dir(pw_path($dir, 'node_modules'))) {
             $steps[] = 'npm';
         }
         return $steps;

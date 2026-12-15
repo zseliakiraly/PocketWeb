@@ -10,6 +10,8 @@ class Sites
         'html_bootstrap' => 'HTML + Bootstrap',
         'wordpress'      => 'WordPress',
         'laravel'        => 'Laravel',
+        'angular'        => 'Angular',
+        'react'          => 'React',
     ];
 
     /** Új projekt neve: kisbetű, szám, kötőjel, aláhúzás (a Windows fenntartott nevei nem). */
@@ -34,13 +36,21 @@ class Sites
         if (is_file($typeFile)) return trim((string)file_get_contents($typeFile));
         if (is_file(pw_path($dir, 'artisan'))) return 'laravel';
         if (is_file(pw_path($dir, 'wp-config.php'))) return 'wordpress';
+        if (is_file(pw_path($dir, 'angular.json'))) return 'angular';
+        if (strpos((string)@file_get_contents(pw_path($dir, 'package.json')), '"react"') !== false) return 'react';
         if (is_file(pw_path($dir, 'index.html'))) return 'html_css';
         return '';
     }
 
     public static function needsServer(string $type): bool
     {
-        return in_array($type, ['laravel', 'wordpress'], true);
+        return in_array($type, ['laravel', 'wordpress', 'angular', 'react'], true);
+    }
+
+    /** Node.js alapú projekt (Angular, React): a szerverét és a telepítését a mellékelt Node.js futtatja. */
+    public static function isNode(string $type): bool
+    {
+        return in_array($type, ['angular', 'react'], true);
     }
 
     /** A projekt saját portja (.ms-port); ha még nincs, kiosztunk egyet 8000-től felfelé. */
