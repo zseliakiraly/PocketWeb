@@ -11,7 +11,7 @@ Mellékelt eszközök: php, node.js, Composer és Adminer
 
 - **Import / Export** a fejlécben: a projektek – akár több egyszerre – egy ZIP fájlba menthetők (pl. a hálózati meghajtóra vagy pendrive-ra), és onnan visszatölthetők, 7-Zip vagy WinZip nélkül. A ZIP a gépen készül el, és csak a kész fájl kerül a hálózati meghajtóra; importnál a meglévő projekt új néven is betölthető, vagy felülírható. Részletek: [Import / Export](#a-vezérlőpult-használata) (7. pont).
 
-## Újdonságok a 3.0-ban
+## Újdonságok a 3.1-ben
 
 - **Terminál panel**: nincs több felugró fekete ablak. A projektek szervereinek (`php artisan serve`, `php -S`) és a Laravel / WordPress telepítőknek a kimenete a Vezérlőpult alján, VS Code-szerű panelen jelenik meg, színesen, külön fülön minden folyamat. A telepítők végén nem kell gombot nyomni: a fül jelzi, hogy kész, és értesítés is érkezik.
 - **Névjegy** ablak a verziókkal és **visszajelzés küldésével** a feedback@zseli.hu címre: a napló csatolmányként megy, ha a levelezőprogram tudja (klasszikus Outlook, Thunderbird), különben a kivonata kerül a levélbe.
