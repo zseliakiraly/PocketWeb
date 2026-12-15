@@ -53,8 +53,8 @@ if ($type === 'laravel') {
 
 if (in_array('--npm', $flags, true) && is_file(pw_path($dir, 'package.json')) && !is_dir(pw_path($dir, 'node_modules'))) {
     $node = Platform::node();
-    $npm = $node !== null ? pw_path(dirname($node), 'node_modules', 'npm', 'bin', 'npm-cli.js') : null;
-    if ($npm === null || !is_file($npm)) {
+    $npm = Platform::npmCli();
+    if ($node === null || $npm === null) {
         $problems[] = 'az npm install-hoz be kell másolni a Node.js-t (rendszer\\node)';
     } else {
         step('JavaScript függőségek telepítése: npm install...');

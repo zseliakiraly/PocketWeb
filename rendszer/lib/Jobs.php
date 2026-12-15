@@ -123,7 +123,7 @@ class Jobs
 
     /**
      * A szerver címe a kimenetéből, amint figyel ("Server running on [http://...]" a Laravelnél, "Development
-     * Server (http://...) started" a php -S-nél), egyébként null. A Laravel foglalt port esetén a következőt
+     * Server (http://...) started" a php -S-nél, "Local: http://..." az Angularnál és a Vite-nál), egyébként null. A Laravel foglalt port esetén a következőt
      * választja – a cím ezt is mutatja. (Olcsóbb és pontosabb, mint a netstat.)
      */
     public static function serverUrl(string $id): ?string
@@ -133,7 +133,8 @@ class Jobs
         $head = preg_replace('/\e\[[0-9;?]*[A-Za-z]/', '', (string)fread($fh, 16384));
         fclose($fh);
         if (preg_match('/Server running on \[?(https?:\/\/[^\s\]]+)/i', $head, $m)
-            || preg_match('/Development Server \((https?:\/\/[^)\s]+)\) started/i', $head, $m)) {
+            || preg_match('/Development Server \((https?:\/\/[^)\s]+)\) started/i', $head, $m)
+            || preg_match('/Local:\s+(https?:\/\/\S+)/', $head, $m)) {   // Angular (ng serve), React (Vite)
             return rtrim($m[1], '.');
         }
         return null;

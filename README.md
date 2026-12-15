@@ -9,6 +9,7 @@ Mellékelt eszközök: php, node.js, Composer és Adminer
 
 ## Újdonságok a 3.2-ben
 
+- **Új Angular és React projekt**: a Laravelhez hasonlóan kész keretrendszert hoz létre (Angular CLI, illetve Vite + React), a fejlesztői szerver a kártyáról indítható.
 - **Import / Export** a fejlécben: a projektek – akár több egyszerre – egy ZIP fájlba menthetők (pl. a hálózati meghajtóra vagy pendrive-ra), és onnan visszatölthetők, 7-Zip vagy WinZip nélkül. A ZIP a gépen készül el, és csak a kész fájl kerül a hálózati meghajtóra; importnál a meglévő projekt új néven is betölthető, vagy felülírható. Részletek: [Import / Export](#a-vezérlőpult-használata) (7. pont).
 
 ## Újdonságok a 3.1-ben
@@ -41,7 +42,8 @@ A jobb felső sarokban található Új Projekt gombra kattintva válaszd ki a k�
 
 Add meg a projekt nevét (szóközök és ékezetek nélkül, pl. elso-webshop).
 
-A rendszer létrehozza a projektek\ mappában a szükséges fájlokat. Laravel és WordPress esetén a telepítés a háttérben fut (1-2 perc), a folyamata a **Terminál panelen** követhető. Amíg tart, a kártyán „Telepítés folyamatban…” látszik; a végéről értesítés érkezik, gombot nyomni nem kell.
+A rendszer létrehozza a projektek\ mappában a szükséges fájlokat. Laravel, WordPress, Angular és React esetén a telepítés a háttérben fut (1-3 perc, internet kell), a folyamata a **Terminál panelen** követhető. Amíg tart, a kártyán „Telepítés folyamatban…” látszik; a végéről értesítés érkezik, gombot nyomni nem kell.
+**Angular és React projekt:** a PocketWeb a mellékelt Node.js-szel kész keretrendszert hoz létre – Angularnál az Angular CLI-vel (`ng new`), Reactnál a Vite React sablonjával (`npm create vite@latest -- --template react`), a csomagokkal (`node_modules`) együtt. A kártya **Szerver futtatása** gombja a fejlesztői szervert indítja (`ng serve`, illetve `vite`) a projekt saját portján; a kód mentésekor a böngészőben magától frissül az oldal. Ehhez a `rendszer\node` mappában ott kell lennie a Node.js-nek (lásd a `DOWNLOAD.me` fájlt).
 ___________________________
 2. Kártyák és Műveletek
 
@@ -131,7 +133,7 @@ A fejléc **Import / Export** gombjával a projekteket egy ZIP fájlba mentheted
 - Válaszd ki a ZIP fájlt (**Tallózás…**, vagy írd be az útvonalát): a PocketWeb kilistázza a benne lévő projekteket.
 - Ha egy projekt már létezik, választhatsz: **Új néven** (pl. `webshop-2`, a név átírható), vagy **Felülírás** – ekkor a meglévő projekt tartalma törlődik, és a ZIP-ben lévő változat kerül a helyére (a PocketWeb előtte megerősítést kér, és leállítja a projekt szerverét).
 - A ZIP-et a PocketWeb előbb átmásolja a gépre, és onnan bontja ki egy rejtett munkamappába; a kész projekt csak a végén kerül a helyére. Felülírásnál a régi projekt csak a sikeres csere után törlődik – ha közben megszakad (pl. kilépés), a következő indításkor visszakerül.
-- Ha a projektnek függőségek kellenek (pl. függőségek nélkül exportálták, vagy a GitHubról letöltött Laravel projekt), a beüzemelés külön fülön folytatódik (`composer install`, `.env`, alkalmazás kulcs, SQLite adatbázis, `npm install`); addig a kártyán „Telepítés folyamatban…” látszik.
+- Ha a projektnek függőségek kellenek (pl. függőségek nélkül exportálták, vagy a GitHubról letöltött Laravel, Angular vagy React projekt), a beüzemelés külön fülön folytatódik (`composer install`, `.env`, alkalmazás kulcs, SQLite adatbázis, `npm install`); addig a kártyán „Telepítés folyamatban…” látszik.
 - Ha egy importált projekt portját a gépen már egy másik projekt használja, új portot kap; WordPressnél a PocketWeb az oldal címét is átírja az adatbázisban.
 - Nem csak PocketWeb exportot lehet importálni: a ZIP-be tömörített projekt mappa, a projekt tartalma (ilyenkor a ZIP neve lesz a projekt neve) vagy az egész `projektek` mappa is működik.
 

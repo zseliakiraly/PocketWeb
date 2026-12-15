@@ -159,6 +159,9 @@
                         <div class="h-px bg-gray-700 w-full"></div>
                         <a href="#" onclick="openNewSiteModal('wordpress')" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors">WordPress</a>
                         <div class="h-px bg-gray-700 w-full"></div>
+                        <a href="#" onclick="openNewSiteModal('angular')" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors">Angular</a>
+                        <a href="#" onclick="openNewSiteModal('react')" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 hover:text-white transition-colors">React</a>
+                        <div class="h-px bg-gray-700 w-full"></div>
                         <a href="#" onclick="openNewSiteModal('html_css')" class="block px-4 py-2 text-sm text-gray-400 hover:bg-gray-700 hover:text-white transition-colors">HTML + CSS</a>
                         <a href="#" onclick="openNewSiteModal('html_tailwind')" class="block px-4 py-2 text-sm text-gray-400 hover:bg-gray-700 hover:text-white transition-colors">HTML + Tailwind</a>
                         <a href="#" onclick="openNewSiteModal('html_bootstrap')" class="block px-4 py-2 text-sm text-gray-400 hover:bg-gray-700 hover:text-white transition-colors">HTML + Bootstrap</a>
@@ -736,7 +739,7 @@
             showToast('Vezérlőpult frissítve', 'success');
         }
 
-        const TYPE_LABELS = { html_css: 'HTML + CSS', html_tailwind: 'HTML + Tailwind', html_bootstrap: 'HTML + Bootstrap', wordpress: 'WordPress', laravel: 'Laravel' };
+        const TYPE_LABELS = { html_css: 'HTML + CSS', html_tailwind: 'HTML + Tailwind', html_bootstrap: 'HTML + Bootstrap', wordpress: 'WordPress', laravel: 'Laravel', angular: 'Angular', react: 'React' };
 
         /** Egy kártya adatainak módosítása helyben (újrarajzolás csak változáskor). */
         function updateSite(name, changes) {
@@ -1067,7 +1070,9 @@
                 'html_css': 'Alap HTML + CSS Projekt',
                 'html_tailwind': 'HTML + Tailwind Projekt',
                 'html_bootstrap': 'HTML + Bootstrap Projekt',
-                'wordpress': 'WordPress Telepítése (SQLite)'
+                'wordpress': 'WordPress Telepítése (SQLite)',
+                'angular': 'Új Angular Projekt',
+                'react': 'Új React Projekt (Vite)'
             };
             document.getElementById('modalTitle').textContent = titles[type] || 'Új Projekt';
 
