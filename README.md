@@ -1,5 +1,5 @@
 # PocketWeb
-verzió 3.2 – Windows változat
+verzió 3.3 – Windows változat
 
 A PocketWeb egy hordozható, faék egyszerűségű webfejlesztő eszköz Windowsra. Telepítés nélkül, rendszergazdai jogok nélkül futtatható. Csak kibontod és már használhatod is!
 
@@ -7,9 +7,12 @@ Mellékelt eszközök: php, node.js, Composer és Adminer
 
 > A GitHubon a `rendszer\php` és a `rendszer\node` mappa csak a leírást tartalmazza: a php.exe és a node.exe a kész (letölthető) csomagban van benne. Ha a forrásból állítod össze, lásd a mappákban lévő `DOWNLOAD.me` fájlokat.
 
-## Újdonságok a 3.2-ben
+## Újdonságok a 3.3-ban
 
 - **Új Angular és React projekt**: a Laravelhez hasonlóan kész keretrendszert hoz létre (Angular CLI, illetve Vite + React), a fejlesztői szerver a kártyáról indítható.
+
+## Újdonságok a 3.2-ben
+
 - **Import / Export** a fejlécben: a projektek – akár több egyszerre – egy ZIP fájlba menthetők (pl. a hálózati meghajtóra vagy pendrive-ra), és onnan visszatölthetők, 7-Zip vagy WinZip nélkül. A ZIP a gépen készül el, és csak a kész fájl kerül a hálózati meghajtóra; importnál a meglévő projekt új néven is betölthető, vagy felülírható. Részletek: [Import / Export](#a-vezérlőpult-használata) (7. pont).
 
 ## Újdonságok a 3.1-ben
